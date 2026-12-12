@@ -2,30 +2,26 @@
 using FluentAssertions;
 using TagsCloud.Text.WordReading;
 
-namespace TagsCloud.Tests.Text;
+namespace TagsCloud.Tests.Text.Reading;
 
 [TestFixture]
 public class TxtWordReaderTests
 {
+    private DirectoryInfo _directory = null!;
     private string _path = null!;
 
     [SetUp]
     public void SetUp()
     {
-        _path = Path.GetTempFileName();
+        _directory = Directory.CreateTempSubdirectory();
+        _path = Path.Combine(_directory.FullName, "words.txt");
     }
 
     [TearDown]
-    public void TearDown()
-    {
-        if (File.Exists(_path))
-        {
-            File.Delete(_path);
-        }
-    }
+    public void TearDown() => _directory.Delete(recursive: true);
 
     [TestCaseSource(nameof(ReadWordsCases))]
-    public void TxtWordReader_ReadWords_SplitsTextIntoWords(string input, string[] expected)
+    public void Read_SplitsTextIntoExpectedWords(string input, string[] expected)
     {
         File.WriteAllText(_path, input, Encoding.UTF8);
 

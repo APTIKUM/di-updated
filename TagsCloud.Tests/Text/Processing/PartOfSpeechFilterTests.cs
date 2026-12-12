@@ -3,7 +3,7 @@ using FluentAssertions;
 using TagsCloud.Text.MorphAnalysis;
 using TagsCloud.Text.WordProcessing;
 
-namespace TagsCloud.Tests.Text;
+namespace TagsCloud.Tests.Text.Processing;
 
 [TestFixture]
 public class PartOfSpeechFilterTests

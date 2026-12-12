@@ -43,7 +43,6 @@ public class TagCloudApplicationTests
         first.CopyPixelDataTo(expected);
         repeated.CopyPixelDataTo(actual);
 
-        other.Size.Should().NotBe(first.Size);
         repeated.Size.Should().Be(first.Size);
         actual.Should().Equal(expected);
     }

@@ -1,14 +1,14 @@
 ﻿using FluentAssertions;
 using TagsCloud.Text.MorphAnalysis;
 
-namespace TagsCloud.Tests.Text;
+namespace TagsCloud.Tests.Text.MorphAnalysis;
 
 [TestFixture]
 public class PullentiAnalyzerTests
 {
     private PullentiAnalyzer _analyzer;
 
-    [OneTimeSetUp]
+    [SetUp]
     public void SetUp()
     {
         _analyzer = new PullentiAnalyzer();

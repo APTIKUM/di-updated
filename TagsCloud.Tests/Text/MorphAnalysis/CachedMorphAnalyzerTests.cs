@@ -2,19 +2,19 @@
 using FluentAssertions;
 using TagsCloud.Text.MorphAnalysis;
 
-namespace TagsCloud.Tests.Text;
+namespace TagsCloud.Tests.Text.MorphAnalysis;
 
 [TestFixture]
 public class CachedMorphAnalyzerTests
 {
     private CachedMorphAnalyzer _cachedAnalyzer;
-    private IMorphAnalyzer _analyzer;
+    private IMorphAnalyzer _innerAnalyzer;
 
     [SetUp]
     public void SetUp()
     {
-        _analyzer = A.Fake<IMorphAnalyzer>();
-        _cachedAnalyzer = new CachedMorphAnalyzer(_analyzer);
+        _innerAnalyzer = A.Fake<IMorphAnalyzer>();
+        _cachedAnalyzer = new CachedMorphAnalyzer(_innerAnalyzer);
     }
 
     [Test]
@@ -22,7 +22,7 @@ public class CachedMorphAnalyzerTests
     {
         var expected = new WordInfo("бежать", PartOfSpeech.Verb);
 
-        A.CallTo(() => _analyzer.Analyze("бежать"))
+        A.CallTo(() => _innerAnalyzer.Analyze("бежать"))
             .Returns(new WordInfo("бежать", PartOfSpeech.Verb));
 
         var result1 = _cachedAnalyzer.Analyze("бежать");
@@ -30,7 +30,7 @@ public class CachedMorphAnalyzerTests
 
         result1.Should().Be(expected);
         result2.Should().Be(expected);
-        A.CallTo(() => _analyzer.Analyze("бежать")).MustHaveHappenedOnceExactly();
+        A.CallTo(() => _innerAnalyzer.Analyze("бежать")).MustHaveHappenedOnceExactly();
     }
 
     [Test]
@@ -39,9 +39,9 @@ public class CachedMorphAnalyzerTests
         var expected1 = new WordInfo("бежать", PartOfSpeech.Verb);
         var expected2 = new WordInfo("дом", PartOfSpeech.Noun);
 
-        A.CallTo(() => _analyzer.Analyze("бежать"))
+        A.CallTo(() => _innerAnalyzer.Analyze("бежать"))
             .Returns(new WordInfo("бежать", PartOfSpeech.Verb));
-        A.CallTo(() => _analyzer.Analyze("дом"))
+        A.CallTo(() => _innerAnalyzer.Analyze("дом"))
             .Returns(new WordInfo("дом", PartOfSpeech.Noun));
 
         _cachedAnalyzer.Analyze("бежать").Should().Be(expected1);
