@@ -12,18 +12,28 @@ public class WordFrequencyCounterTests
     public void SetUp() => _counter = new WordFrequencyCounter();
 
     [Test]
-    public void CountFrequencies_ShouldReturnCorrectFrequencies()
+    public void Count_MultipleOccurrences_ReturnsCorrectFrequencies()
     {
         var words = new[] { "apple", "banana", "apple", "orange", "banana", "apple" };
-        var expectedFrequencies = new List<WordFrequency>
+        var expected = new[]
         {
-            new("apple", 3),
-            new("banana", 2),
-            new("orange", 1)
+            new WordFrequency("apple", 3),
+            new WordFrequency("banana", 2),
+            new WordFrequency("orange", 1)
         };
 
         var result = _counter.Count(words);
 
-        result.Should().BeEquivalentTo(expectedFrequencies);
+        result.Should().BeEquivalentTo(expected);
+    }
+
+    [Test]
+    public void Count_DifferentFrequencies_OrdersByFrequencyDescending()
+    {
+        var words = new[] { "orange", "banana", "apple", "banana", "apple", "apple" };
+
+        var result = _counter.Count(words);
+
+        result.Should().BeInDescendingOrder(x => x.Frequency);
     }
 }
