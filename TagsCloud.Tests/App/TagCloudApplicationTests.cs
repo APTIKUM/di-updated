@@ -30,7 +30,7 @@ public class TagCloudApplicationTests
             TagCloudApplication.DefaultShape,
             new TagSettings("Arial", 20, 40, 0),
             new ImageSettings(10, Color.White),
-            [PartOfSpeech.Noun],
+            new HashSet<PartOfSpeech> { PartOfSpeech.Noun },
             TagCloudApplication.DefaultScheme,
             Color.Red);
 

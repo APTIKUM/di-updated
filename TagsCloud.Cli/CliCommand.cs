@@ -45,7 +45,7 @@ internal static class CliCommand
                     result.GetValue(options.Padding)!,
                     Background: Color.ParseHex(result.GetValue(options.Background)!)),
 
-                AllowedWordClasses: result.GetValue(options.AllowedWordClasses)!,
+                AllowedWordClasses: result.GetValue(options.AllowedWordClasses)!.ToHashSet(),
 
                 ColorScheme: result.GetValue(options.Scheme)!,
 
