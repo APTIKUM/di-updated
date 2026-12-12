@@ -3,6 +3,7 @@ using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 using TagsCloud.App;
 using TagsCloud.Rendering;
+using TagsCloud.Rendering.Coloring;
 using TagsCloud.Text.MorphAnalysis;
 
 namespace TagsCloud.Tests.App;
@@ -28,11 +29,9 @@ public class TagCloudApplicationTests
 
         var settings = new AppSettings(false,
             TagCloudApplication.DefaultShape,
-            new TagSettings("Arial", 20, 40, 0),
+            new TagSettings("Arial", ColorScheme.Single, Color.Black, 20, 40, 0),
             new ImageSettings(10, Color.White),
-            new HashSet<PartOfSpeech> { PartOfSpeech.Noun },
-            TagCloudApplication.DefaultScheme,
-            Color.Red);
+            new HashSet<PartOfSpeech> { PartOfSpeech.Noun });
 
         using var first = TagCloudApplication.Generate(input, settings);
         using var other = TagCloudApplication.Generate(otherInput, settings);

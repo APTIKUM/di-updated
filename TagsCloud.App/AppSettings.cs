@@ -9,6 +9,4 @@ public record AppSettings(
     string CloudShape,
     TagSettings Tag,
     ImageSettings Image,
-    IReadOnlySet<PartOfSpeech> AllowedWordClasses,
-    string ColorScheme,
-    Color TagColor);
+    IReadOnlySet<PartOfSpeech> AllowedWordClasses);

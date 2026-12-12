@@ -11,10 +11,9 @@ public class AppModule(AppSettings settings) : Module
     {
         builder.RegisterModule(new CoreModule(settings.CloudShape, settings.Compact));
         builder.RegisterModule(new TextModule(settings.AllowedWordClasses));
-        builder.RegisterModule(new RenderingModule(settings.ColorScheme, settings.TagColor));
+        builder.RegisterModule(new RenderingModule(settings.Tag, settings.Image));
 
         builder.RegisterInstance(settings.Image);
-        builder.RegisterInstance(settings.Tag);
 
         builder.RegisterType<TagLayouterBuilder>();
         builder.RegisterType<TagCloudGenerator>();

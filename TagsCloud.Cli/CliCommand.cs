@@ -37,6 +37,8 @@ internal static class CliCommand
                 CloudShape: result.GetValue(options.Shape)!,
                 Tag: new TagSettings(
                     result.GetValue(options.Font)!,
+                    result.GetValue(options.Scheme)!,
+                    Color.ParseHex(result.GetValue(options.Color)!),
                     result.GetValue(options.MinFontSize)!,
                     result.GetValue(options.MaxFontSize)!,
                     result.GetValue(options.TagGap)!),
@@ -45,11 +47,7 @@ internal static class CliCommand
                     result.GetValue(options.Padding)!,
                     Background: Color.ParseHex(result.GetValue(options.Background)!)),
 
-                AllowedWordClasses: result.GetValue(options.AllowedWordClasses)!.ToHashSet(),
-
-                ColorScheme: result.GetValue(options.Scheme)!,
-
-                TagColor: Color.ParseHex(result.GetValue(options.Color)!));
+                AllowedWordClasses: result.GetValue(options.AllowedWordClasses)!.ToHashSet());
 
             if (!SystemFonts.TryGet(settings.Tag.FontFamily, out _))
                 throw new ArgumentException($"Шрифт не установлен: {settings.Tag.FontFamily}");

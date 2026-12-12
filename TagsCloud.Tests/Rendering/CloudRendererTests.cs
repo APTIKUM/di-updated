@@ -9,7 +9,13 @@ public class CloudRendererTests
 {
     private const int Padding = 10;
     private const int FontSize = 20;
-    private static readonly TagSettings Settings = new("Arial", FontSize, FontSize, 0);
+    private static readonly TagSettings Settings = new(
+        "Arial",
+        ColorScheme.Single,
+        Color.White,
+        FontSize,
+        FontSize,
+        0);
 
     [Test]
     public void Render_SizesImageToCloudBoundsPlusPadding()

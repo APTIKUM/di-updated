@@ -1,5 +1,6 @@
 using System.CommandLine;
 using TagsCloud.App;
+using TagsCloud.Rendering.Coloring;
 using TagsCloud.Text.MorphAnalysis;
 
 namespace TagsCloud.Cli;
@@ -39,12 +40,11 @@ internal sealed class CliOptions
     }
     .AcceptOnlyFromAmong(TagCloudApplication.ShapeNames.ToArray());
 
-    public Option<string> Scheme { get; } = new Option<string>("--scheme")
+    public Option<ColorScheme> Scheme { get; } = new("--scheme")
     {
         Description = "Цветовая схема.",
-        DefaultValueFactory = _ => TagCloudApplication.DefaultScheme
-    }
-    .AcceptOnlyFromAmong(TagCloudApplication.SchemeNames.ToArray());
+        DefaultValueFactory = _ => ColorScheme.Single
+    };
 
     public Option<string> Background { get; } = new("--background")
     {

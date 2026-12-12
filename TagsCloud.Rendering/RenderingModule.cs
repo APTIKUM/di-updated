@@ -4,21 +4,20 @@ using TagsCloud.Rendering.Coloring;
 
 namespace TagsCloud.Rendering;
 
-public class RenderingModule(string colorScheme, Color tagColor) : Module
+public class RenderingModule(TagSettings tagSettings, ImageSettings imageSettings) : Module
 {
-    public const string DefaultScheme = "single";
-
-    private static readonly Dictionary<string, Type> Schemes = new()
+    private static readonly Dictionary<ColorScheme, Type> Schemes = new()
     {
-        [DefaultScheme] = typeof(SingleColorScheme),
-        ["random"] = typeof(RandomColorScheme),
-        ["shade"] = typeof(ShadeColorScheme),
+        [ColorScheme.Single] = typeof(SingleColorScheme),
+        [ColorScheme.Random] = typeof(RandomColorScheme),
+        [ColorScheme.Shade] = typeof(ShadeColorScheme),
     };
-
-    public static IEnumerable<string> SchemeNames => Schemes.Keys;
 
     protected override void Load(ContainerBuilder builder)
     {
+        builder.RegisterInstance(tagSettings);
+        builder.RegisterInstance(imageSettings);
+
         builder.RegisterType<FontSizeCalculator>();
         builder.RegisterType<TagSizeMeasurer>();
         builder.RegisterType<CloudRenderer>();
@@ -29,6 +28,6 @@ public class RenderingModule(string colorScheme, Color tagColor) : Module
         builder.RegisterInstance(Random.Shared);
 
         builder.Register(c => c.ResolveKeyed<IColorScheme>(
-            colorScheme, new TypedParameter(typeof(Color), tagColor)));
+            tagSettings.ColorScheme, new TypedParameter(typeof(Color), tagSettings.Color)));
     }
 }

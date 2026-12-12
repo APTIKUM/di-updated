@@ -1,5 +1,7 @@
 using FluentAssertions;
+using SixLabors.ImageSharp;
 using TagsCloud.Rendering;
+using TagsCloud.Rendering.Coloring;
 
 namespace TagsCloud.Tests.Rendering;
 
@@ -11,7 +13,9 @@ public class FontSizeCalculatorTests
     [TestCase(3, 3, 3, 20)]
     public void Calculate_ScalesFrequencyIntoFontSizeRange(int count, int min, int max, int expected)
     {
-        var calculator = new FontSizeCalculator(new TagSettings("Arial", 20, 60, 0));
+        var calculator = new FontSizeCalculator(new TagSettings(
+            "Arial", ColorScheme.Single, Color.White,
+                20,60, 0));
 
         calculator.Calculate(count, min, max).Should().Be(expected);
     }

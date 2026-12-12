@@ -5,6 +5,7 @@ using TagsCloud.Core.Compact;
 using TagsCloud.Core.Layout;
 using TagsCloud.Core.PlacementPointSource;
 using TagsCloud.Rendering;
+using TagsCloud.Rendering.Coloring;
 
 namespace TagsCloud.Tests.App;
 
@@ -13,7 +14,7 @@ public class TagLayouterBuilderTests
     [Test]
     public void Build_AssignsEachWordItsFrequencyBasedSize()
     {
-        var settings = new TagSettings("Arial", 20, 60, 0);
+        var settings = new TagSettings("Arial",  ColorScheme.Single, Color.Black, 20, 60, 0);
         var layouter = new CloudLayouter(Point.Empty, new RoundSpiral(Point.Empty), new NoRectangleCompactor());
         var builder = new TagLayouterBuilder(layouter, new FontSizeCalculator(settings), new TagSizeMeasurer(settings));
 
