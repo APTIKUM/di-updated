@@ -1,5 +1,6 @@
 using System.CommandLine;
 using TagsCloud.App;
+using TagsCloud.Core.PlacementPointSource;
 using TagsCloud.Rendering.Coloring;
 using TagsCloud.Text.MorphAnalysis;
 
@@ -33,12 +34,11 @@ internal sealed class CliOptions
         DefaultValueFactory = _ => false
     };
 
-    public Option<string> Shape { get; } = new Option<string>("--shape")
+    public Option<CloudShape> Shape { get; } = new("--shape")
     {
         Description = "Форма облака тегов.",
-        DefaultValueFactory = _ => TagCloudApplication.DefaultShape
-    }
-    .AcceptOnlyFromAmong(TagCloudApplication.ShapeNames.ToArray());
+        DefaultValueFactory = _ => CloudShape.Round
+    };
 
     public Option<ColorScheme> Scheme { get; } = new("--scheme")
     {

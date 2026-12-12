@@ -6,19 +6,15 @@ using TagsCloud.Core.PlacementPointSource;
 
 namespace TagsCloud.Core;
 
-public class CoreModule(string cloudShape, bool compact) : Module
+public class CoreModule(CloudShape cloudShape, bool compact) : Module
 {
-    public const string DefaultShape = "round";
-
-    private static readonly Dictionary<string, Type> Shapes = new()
+    private static readonly Dictionary<CloudShape, Type> Shapes = new()
     {
-        [DefaultShape] = typeof(RoundSpiral),
-        ["galaxy"] = typeof(GalaxySpiral),
-        ["rectangular"] = typeof(RectangularSpiral),
-        ["heart"] = typeof(HeartSpiral),
+        [CloudShape.Round] = typeof(RoundSpiral),
+        [CloudShape.Rectangular] = typeof(RectangularSpiral),
+        [CloudShape.Heart] = typeof(HeartSpiral),
+        [CloudShape.Galaxy] = typeof(GalaxySpiral),
     };
-
-    public static IEnumerable<string> ShapeNames => Shapes.Keys;
 
     protected override void Load(ContainerBuilder builder)
     {

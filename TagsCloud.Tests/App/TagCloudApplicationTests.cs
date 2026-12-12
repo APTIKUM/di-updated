@@ -2,6 +2,7 @@ using FluentAssertions;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 using TagsCloud.App;
+using TagsCloud.Core.PlacementPointSource;
 using TagsCloud.Rendering;
 using TagsCloud.Rendering.Coloring;
 using TagsCloud.Text.MorphAnalysis;
@@ -28,7 +29,7 @@ public class TagCloudApplicationTests
         File.WriteAllText(otherInput, "дом");
 
         var settings = new AppSettings(false,
-            TagCloudApplication.DefaultShape,
+            CloudShape.Round,
             new TagSettings("Arial", ColorScheme.Single, Color.Black, 20, 40, 0),
             new ImageSettings(10, Color.White),
             new HashSet<PartOfSpeech> { PartOfSpeech.Noun });
