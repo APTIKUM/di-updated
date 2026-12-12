@@ -11,7 +11,7 @@ public class TagSizeMeasurer(TagSettings tagSettings)
     {
         var typeface = _family.CreateFont(fontSize);
         var bounds = TextMeasurer.MeasureBounds(word, new TextOptions(typeface))
-            .Inflate((int)Math.Ceiling(tagSettings.TagGap / 2f), (int)Math.Ceiling(tagSettings.TagGap / 2f));
+            .Inflate(tagSettings.TagGap / 2f, tagSettings.TagGap / 2f);
 
         return Rectangle.FromLTRB((int)Math.Floor(bounds.Left), (int)Math.Floor(bounds.Top),
             (int)Math.Ceiling(bounds.Right), (int)Math.Ceiling(bounds.Bottom));
