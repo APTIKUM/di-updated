@@ -49,17 +49,27 @@ internal sealed class CliOptions
         DefaultValueFactory = _ => ColorScheme.Single
     };
 
-    public Option<Color> Background { get; } = ColorOption("--background", "Цвет фона в HEX.", Color.White);
+    public Option<Color> Background { get; } = ColorOption(
+        "--background",
+        "Цвет фона в HEX.",
+        Color.White);
 
-    public Option<Color> TagColor { get; } = ColorOption("--color", "Цвет текста в HEX для single и shade.", Color.Black);
+    public Option<Color> TagColor { get; } = ColorOption(
+        "--color",
+        "Цвет текста в HEX для single и shade.",
+        Color.Black);
 
     public Option<PartOfSpeech[]> AllowedWordClasses { get; } = new("--allowed-word-classes")
     {
         Description = "Части речи через пробел, например Noun Adjective.",
         Arity = ArgumentArity.OneOrMore,
         AllowMultipleArgumentsPerToken = true,
-        DefaultValueFactory = _ =>
-            [PartOfSpeech.Noun, PartOfSpeech.Proper, PartOfSpeech.Adjective, PartOfSpeech.Verb, PartOfSpeech.Adverb]
+        DefaultValueFactory = _ => [
+            PartOfSpeech.Noun,
+            PartOfSpeech.Proper,
+            PartOfSpeech.Adjective,
+            PartOfSpeech.Verb,
+            PartOfSpeech.Adverb]
     };
 
     public Option<int> MinFontSize { get; } = PositiveIntOption(
