@@ -77,9 +77,10 @@ internal sealed class CliOptions
     public Option<int> TagGap { get; } = PositiveIntOption(
         "--tag-gap",
         "Расстояние между тегами.",
+        0,
         0);
 
-    private static Option<int> PositiveIntOption(string name, string description, int defaultValue)
+    private static Option<int> PositiveIntOption(string name, string description, int defaultValue, int minValue = 1)
         => new(name)
         {
             Description = description,
@@ -88,8 +89,8 @@ internal sealed class CliOptions
             {
                 result =>
                 {
-                    if (result.GetValueOrDefault<int>() <= 0)
-                        result.AddError($"{name} должен быть больше 0.");
+                    if (result.GetValueOrDefault<int>() < minValue)
+                        result.AddError($"{name} должен быть больше или равен {minValue}.");
                 }
             }
         };
