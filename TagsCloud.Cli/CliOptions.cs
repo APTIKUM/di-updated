@@ -50,11 +50,6 @@ internal sealed class CliOptions
 
     public Option<Color> TagColor { get; } = ColorOption("--color", "Цвет текста в HEX для single и shade.", Color.Black);
 
-    public Option<int> MinFontSize { get; } = PositiveIntOption(
-        "--min-font-size",
-        "Минимальный размер шрифта.",
-        16);
-
     public Option<PartOfSpeech[]> AllowedWordClasses { get; } = new("--allowed-word-classes")
     {
         Description = "Части речи через пробел, например Noun Adjective.",
@@ -63,6 +58,11 @@ internal sealed class CliOptions
         DefaultValueFactory = _ =>
             [PartOfSpeech.Noun, PartOfSpeech.Proper, PartOfSpeech.Adjective, PartOfSpeech.Verb, PartOfSpeech.Adverb]
     };
+
+    public Option<int> MinFontSize { get; } = PositiveIntOption(
+        "--min-font-size",
+        "Минимальный размер шрифта.",
+        16);
 
     public Option<int> MaxFontSize { get; } = PositiveIntOption(
         "--max-font-size",
