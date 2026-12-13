@@ -1,5 +1,4 @@
 using System.CommandLine;
-using SixLabors.Fonts;
 using TagsCloud.App;
 using TagsCloud.Rendering;
 
@@ -36,7 +35,7 @@ internal static class CliCommand
                 result.GetValue(options.Shape)!,
 
                 new TagSettings(
-                    result.GetValue(options.Font)!,
+                    result.GetValue(options.Font),
                     result.GetValue(options.Scheme)!,
                     result.GetValue(options.TagColor),
                     result.GetValue(options.MinFontSize)!,
@@ -48,9 +47,6 @@ internal static class CliCommand
                     result.GetValue(options.Background)),
 
                 result.GetValue(options.AllowedWordClasses)!.ToHashSet());
-
-            if (!SystemFonts.TryGet(settings.Tag.FontFamily, out _))
-                throw new ArgumentException($"Шрифт не установлен: {settings.Tag.FontFamily}");
 
             run(inputFile, outputFile, settings);
 

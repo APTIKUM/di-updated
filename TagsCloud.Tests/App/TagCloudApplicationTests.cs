@@ -1,4 +1,5 @@
 using FluentAssertions;
+using SixLabors.Fonts;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 using TagsCloud.App;
@@ -30,7 +31,7 @@ public class TagCloudApplicationTests
 
         var settings = new AppSettings(false,
             CloudShape.Round,
-            new TagSettings("Arial", ColorScheme.Single, Color.Black, 20, 40, 0),
+            new TagSettings(SystemFonts.Get("Arial"), ColorScheme.Single, Color.Black, 20, 40, 0),
             new ImageSettings(10, Color.White),
             new HashSet<PartOfSpeech> { PartOfSpeech.Noun });
 

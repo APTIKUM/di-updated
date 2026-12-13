@@ -1,4 +1,5 @@
 using FluentAssertions;
+using SixLabors.Fonts;
 using SixLabors.ImageSharp;
 using TagsCloud.Rendering;
 using TagsCloud.Rendering.Coloring;
@@ -10,7 +11,7 @@ public class CloudRendererTests
     private const int Padding = 10;
     private const int FontSize = 20;
     private static readonly TagSettings Settings = new(
-        "Arial",
+        SystemFonts.Get("Arial"),
         ColorScheme.Single,
         Color.White,
         FontSize,

@@ -5,11 +5,9 @@ namespace TagsCloud.Rendering;
 
 public class TagSizeMeasurer(TagSettings tagSettings)
 {
-    private readonly FontFamily _family = SystemFonts.Get(tagSettings.FontFamily);
-
     public Rectangle Measure(string word, int fontSize)
     {
-        var typeface = _family.CreateFont(fontSize);
+        var typeface = tagSettings.FontFamily.CreateFont(fontSize);
         var bounds = TextMeasurer.MeasureBounds(word, new TextOptions(typeface))
             .Inflate(tagSettings.TagGap / 2f, tagSettings.TagGap / 2f);
 

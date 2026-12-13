@@ -1,10 +1,11 @@
-﻿using SixLabors.ImageSharp;
+﻿using SixLabors.Fonts;
+using SixLabors.ImageSharp;
 using TagsCloud.Rendering.Coloring;
 
 namespace TagsCloud.Rendering;
 
 public record TagSettings(
-    string FontFamily,
+    FontFamily FontFamily,
     ColorScheme ColorScheme,
     Color Color,
     int MinSize,

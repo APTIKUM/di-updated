@@ -25,13 +25,12 @@ public class CloudRenderer(
 
         var image = new Image<Rgba32>(width, height, imageSettings.Background.ToPixel<Rgba32>());
 
-        var family = SystemFonts.Get(tagSettings.FontFamily);
         image.Mutate(ctx => ctx.Paint(canvas =>
         {
             for (var i = 0; i < tags.Count; i++)
             {
                 var tag = tags[i];
-                var options = new RichTextOptions(family.CreateFont(tag.FontSize))
+                var options = new RichTextOptions(tagSettings.FontFamily.CreateFont(tag.FontSize))
                 {
                     Origin = new PointF(
                         tag.Bounds.Left - minX + imageSettings.Padding - tag.GlyphOffset.X,

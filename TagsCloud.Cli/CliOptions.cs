@@ -1,4 +1,6 @@
 using System.CommandLine;
+using System.CommandLine.Parsing;
+using SixLabors.Fonts;
 using SixLabors.ImageSharp;
 using TagsCloud.Core.PlacementPointSource;
 using TagsCloud.Rendering.Coloring;
@@ -22,10 +24,11 @@ internal sealed class CliOptions
                 "..", "..", "..", "..", "CloudExamples", $"{Guid.NewGuid()}.png")))
     };
 
-    public Option<string> Font { get; } = new("--font")
+    public Option<FontFamily> Font { get; } = new("--font")
     {
-        Description = "Название установленного шрифта.",
-        DefaultValueFactory = _ => "Arial"
+        Description = "Название установленного шрифта, например Arial, Georgia или \"Times New Roman\".",
+        DefaultValueFactory = result => ResolveFont("Arial", result),
+        CustomParser = result => ResolveFont(result.Tokens[0].Value, result)
     };
 
     public Option<bool> Compact { get; } = new("--compact")
@@ -94,6 +97,15 @@ internal sealed class CliOptions
                 }
             }
         };
+
+    private static FontFamily ResolveFont(string name, ArgumentResult result)
+    {
+        if (SystemFonts.TryGet(name, out var family))
+            return family;
+
+        result.AddError($"Шрифт не установлен: {name} (опция --font).");
+        return default;
+    }
 
     private static Option<Color> ColorOption(string name, string description, Color defaultValue)
         => new(name)

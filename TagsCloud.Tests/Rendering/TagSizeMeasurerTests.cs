@@ -1,4 +1,5 @@
 ﻿using FluentAssertions;
+using SixLabors.Fonts;
 using SixLabors.ImageSharp;
 using TagsCloud.Rendering;
 using TagsCloud.Rendering.Coloring;
@@ -15,7 +16,7 @@ public class TagSizeMeasurerTests
     public void Measure_ExpandsEachEdgeByHalfTheGapRoundedUp(int gap, int inset)
     {
         var settings = new TagSettings(
-            "Arial", ColorScheme.Single, Color.White,
+            SystemFonts.Get("Arial"), ColorScheme.Single, Color.White,
             20, 20, 0);
 
         var baseline = new TagSizeMeasurer(settings)
