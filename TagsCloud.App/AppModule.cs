@@ -13,8 +13,6 @@ public class AppModule(AppSettings settings) : Module
         builder.RegisterModule(new TextModule(settings.AllowedWordClasses));
         builder.RegisterModule(new RenderingModule(settings.Tag, settings.Image));
 
-        builder.RegisterInstance(settings.Image);
-
         builder.RegisterType<TagLayouterBuilder>();
         builder.RegisterType<TagCloudGenerator>();
     }
