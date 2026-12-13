@@ -1,5 +1,5 @@
 using System.CommandLine;
-using TagsCloud.App;
+using SixLabors.ImageSharp;
 using TagsCloud.Core.PlacementPointSource;
 using TagsCloud.Rendering.Coloring;
 using TagsCloud.Text.MorphAnalysis;
@@ -46,17 +46,9 @@ internal sealed class CliOptions
         DefaultValueFactory = _ => ColorScheme.Single
     };
 
-    public Option<string> Background { get; } = new("--background")
-    {
-        Description = "Цвет фона в HEX.",
-        DefaultValueFactory = _ => "#FFFFFF"
-    };
+    public Option<Color> Background { get; } = ColorOption("--background", "Цвет фона в HEX.", Color.White);
 
-    public Option<string> Color { get; } = new("--color")
-    {
-        Description = "Цвет текста в HEX для single и shade.",
-        DefaultValueFactory = _ => "#000000"
-    };
+    public Option<Color> TagColor { get; } = ColorOption("--color", "Цвет текста в HEX для single и shade.", Color.Black);
 
     public Option<int> MinFontSize { get; } = PositiveIntOption(
         "--min-font-size",
@@ -99,6 +91,23 @@ internal sealed class CliOptions
                     if (result.GetValueOrDefault<int>() <= 0)
                         result.AddError($"{name} должен быть больше 0.");
                 }
+            }
+        };
+
+    private static Option<Color> ColorOption(string name, string description, Color defaultValue)
+        => new(name)
+        {
+            Description = description,
+            DefaultValueFactory = _ => defaultValue,
+            CustomParser = result =>
+            {
+                if (result.Tokens.Count == 1 &&
+                    Color.TryParseHex(result.Tokens[0].Value, out var color))
+                    return color;
+
+                result.AddError($"Для {name} укажите цвет в HEX, например #FF0000.");
+
+                return default;
             }
         };
 }

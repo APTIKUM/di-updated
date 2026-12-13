@@ -1,6 +1,5 @@
 using System.CommandLine;
 using SixLabors.Fonts;
-using SixLabors.ImageSharp;
 using TagsCloud.App;
 using TagsCloud.Rendering;
 
@@ -13,7 +12,7 @@ internal static class CliCommand
         var options = new CliOptions();
         var command = new RootCommand("Генератор облака слов")
         {
-            options.Input, options.Output, options.Font, options.Scheme, options.Background, options.Color,
+            options.Input, options.Output, options.Font, options.Scheme, options.Background, options.TagColor,
             options.MinFontSize, options.MaxFontSize, options.Padding, options.AllowedWordClasses, options.TagGap,
             options.Shape, options.Compact
         };
@@ -38,14 +37,14 @@ internal static class CliCommand
                 Tag: new TagSettings(
                     result.GetValue(options.Font)!,
                     result.GetValue(options.Scheme)!,
-                    Color.ParseHex(result.GetValue(options.Color)!),
+                    result.GetValue(options.TagColor),
                     result.GetValue(options.MinFontSize)!,
                     result.GetValue(options.MaxFontSize)!,
                     result.GetValue(options.TagGap)!),
 
                 Image: new ImageSettings(
                     result.GetValue(options.Padding)!,
-                    Background: Color.ParseHex(result.GetValue(options.Background)!)),
+                    result.GetValue(options.Background)),
 
                 AllowedWordClasses: result.GetValue(options.AllowedWordClasses)!.ToHashSet());
 

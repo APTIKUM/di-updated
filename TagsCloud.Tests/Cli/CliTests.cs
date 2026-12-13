@@ -56,6 +56,18 @@ public class CliTests
         File.Exists(output).Should().BeFalse();
     }
 
+    [TestCase("--background", "#XYZ123")]
+    [TestCase("--color", "red")]
+    public void InvalidHexColor_ReportsOptionAndCreatesNoImage(string option, string value)
+    {
+        var output = Path.Combine(_directory.FullName, "cloud.png");
+        var (exitCode, error) = RunCli(["кот"], output, option, value);
+
+        exitCode.Should().Be(1);
+        error.Should().Contain(option).And.Contain("HEX");
+        File.Exists(output).Should().BeFalse();
+    }
+
     private (int ExitCode, string Error) RunCli(string[] words, string output, params string[] options)
     {
         var inputPath = Path.Combine(_directory.FullName, "words.txt");
