@@ -1,0 +1,57 @@
+﻿.cloud-page #cloud-settings-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(3rem, auto);
+    gap: 12px;
+    width: min(100%, 32rem);
+    margin-inline: auto;
+    text-align: left;
+}
+
+.form-group,
+.form-group-inline {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    justify-items: start;
+}
+
+.form-group-inline label {
+    order: -1;
+}
+
+.word-classes {
+    display: grid;
+    gap: 4px;
+}
+
+.form-group select,
+.form-group input[type="number"],
+.form-group input[type="color"],
+.form-group input[type="file"] {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-group input[type="color"] {
+    height: 32px;
+    padding: 2px;
+    cursor: pointer;
+}
+
+#cloud-settings-form button[type="submit"] {
+    place-self: center;
+    margin-top: 8px;
+    padding: 8px 20px;
+    cursor: pointer;
+}
+
+#cloud-status {
+    text-align: center;
+}
+
+#cloud-image:not([hidden]) {
+    display: block;
+    margin-inline: auto;
+}
+
