@@ -10,7 +10,7 @@ public class TextModule(IReadOnlySet<PartOfSpeech> allowedPartsOfSpeech) : Modul
     protected override void Load(ContainerBuilder builder)
     {
         builder.RegisterType<TxtWordReader>().Keyed<IWordReader>(".txt");
-        builder.RegisterType<FileWordReader>().As<IWordReader>();
+        builder.RegisterType<DocumentReader>().As<IDocumentReader>();
 
         builder.RegisterType<PullentiAnalyzer>().As<IMorphAnalyzer>().SingleInstance();
         builder.RegisterDecorator<CachedMorphAnalyzer, IMorphAnalyzer>();

@@ -8,15 +8,15 @@ using TagsCloud.Text.WordReading;
 namespace TagsCloud.App;
 
 public class TagCloudGenerator(
-    IWordReader wordReader,
+    IDocumentReader documentReader,
     WordProcessor wordProcessor,
     WordFrequencyCounter frequencyCounter,
     TagLayouterBuilder layouterBuilder,
     CloudRenderer renderer)
 {
-    public Image<Rgba32> Generate(string inputPath)
+    public Image<Rgba32> Generate(Stream input, string extension)
     {
-        var words = wordProcessor.Process(wordReader.Read(inputPath));
+        var words = wordProcessor.Process(documentReader.Read(input, extension));
         var frequencies = frequencyCounter.Count(words);
 
         if (frequencies.Count == 0)

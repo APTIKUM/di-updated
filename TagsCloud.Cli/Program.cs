@@ -6,7 +6,8 @@ return CliCommand.Invoke(args, Generate);
 
 static void Generate(FileInfo input, FileInfo output, AppSettings settings)
 {
-    using var image = TagCloudApplication.Generate(input.FullName, settings);
+    using var stream = File.OpenRead(input.FullName);
+    using var image = TagCloudApplication.Generate(stream, Path.GetExtension(input.FullName), settings);
 
     output.Directory?.Create();
     image.Save(output.FullName);

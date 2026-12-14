@@ -1,3 +1,4 @@
+using System.Text;
 using Autofac;
 using FluentAssertions;
 using TagsCloud.Text;
@@ -10,14 +11,6 @@ namespace TagsCloud.Tests.Text;
 [TestFixture, Category("Integration")]
 public class TextModuleIntegrationTests
 {
-    private DirectoryInfo _directory = null!;
-
-    [SetUp]
-    public void SetUp() => _directory = Directory.CreateTempSubdirectory();
-
-    [TearDown]
-    public void TearDown() => _directory.Delete(true);
-
     [Test]
     public void Pipeline_EmptyFile_ReturnsEmpty()
     {
@@ -97,21 +90,11 @@ public class TextModuleIntegrationTests
 
     private IReadOnlyList<WordFrequency> Run(IContainer container, params string[] lines)
     {
-        var path = WriteFile(lines);
+        using var stream = new MemoryStream(Encoding.UTF8.GetBytes(string.Join("\n", lines)));
 
-        var words = container.Resolve<IWordReader>().Read(path);
+        var words = container.Resolve<IDocumentReader>().Read(stream, ".txt");
         var processedWords = container.Resolve<WordProcessor>().Process(words);
 
         return container.Resolve<WordFrequencyCounter>().Count(processedWords);
-    }
-
-    private string WriteFile(params string[] lines)
-    {
-        const string fileName = "words.txt";
-
-        var path = Path.Combine(_directory.FullName, fileName);
-        File.WriteAllLines(path, lines);
-
-        return path;
     }
 }

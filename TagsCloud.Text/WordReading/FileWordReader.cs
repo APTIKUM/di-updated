@@ -2,14 +2,19 @@
 
 namespace TagsCloud.Text.WordReading;
 
-public class FileWordReader(IIndex<string, IWordReader> readers) : IWordReader
+public interface IDocumentReader
 {
-    public IEnumerable<string> Read(string filePath)
-    {
-        var extension = Path.GetExtension(filePath).ToLowerInvariant();
+    IEnumerable<string> Read(Stream stream, string extension);
+}
 
-        return readers.TryGetValue(extension, out var reader)
-            ? reader.Read(filePath)
+public class DocumentReader(IIndex<string, IWordReader> readers) : IDocumentReader
+{
+    public IEnumerable<string> Read(Stream stream, string extension)
+    {
+        var key = extension.ToLowerInvariant();
+
+        return readers.TryGetValue(key, out var reader)
+            ? reader.Read(stream)
             : throw new NotSupportedException($"File extension {extension} is not supported");
     }
 }

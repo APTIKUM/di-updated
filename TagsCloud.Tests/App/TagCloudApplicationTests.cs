@@ -12,22 +12,11 @@ namespace TagsCloud.Tests.App;
 
 public class TagCloudApplicationTests
 {
-    private DirectoryInfo _directory = null!;
-
-    [SetUp]
-    public void SetUp() => _directory = Directory.CreateTempSubdirectory();
-
-    [TearDown]
-    public void TearDown() => _directory.Delete(recursive: true);
-
     [Test]
     public void Generate_RepeatingInputAfterAnotherCloud_ReproducesFirstImage()
     {
-        var input = Path.Combine(_directory.FullName, "words.txt");
-        File.WriteAllText(input, "кот кот собака лиса мышь");
-
-        var otherInput = Path.Combine(_directory.FullName, "other.txt");
-        File.WriteAllText(otherInput, "дом");
+        using var stream1 = new MemoryStream("кот кот собака лиса мышь"u8.ToArray());
+        using var stream2 = new MemoryStream("дом"u8.ToArray());
 
         var settings = new AppSettings(false,
             CloudShape.Round,
@@ -35,9 +24,11 @@ public class TagCloudApplicationTests
             new ImageSettings(10, Color.White),
             new HashSet<PartOfSpeech> { PartOfSpeech.Noun });
 
-        using var first = TagCloudApplication.Generate(input, settings);
-        using var other = TagCloudApplication.Generate(otherInput, settings);
-        using var repeated = TagCloudApplication.Generate(input, settings);
+        using var first = TagCloudApplication.Generate(stream1, ".txt", settings);
+        using var other = TagCloudApplication.Generate(stream2, ".txt", settings);
+
+        stream1.Position = 0;
+        using var repeated = TagCloudApplication.Generate(stream1, ".txt", settings);
 
         var expected = new Rgba32[first.Width * first.Height];
         var actual = new Rgba32[repeated.Width * repeated.Height];

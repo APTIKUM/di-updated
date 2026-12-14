@@ -7,25 +7,13 @@ namespace TagsCloud.Tests.Text.Reading;
 [TestFixture]
 public class TxtWordReaderTests
 {
-    private DirectoryInfo _directory = null!;
-    private string _path = null!;
-
-    [SetUp]
-    public void SetUp()
-    {
-        _directory = Directory.CreateTempSubdirectory();
-        _path = Path.Combine(_directory.FullName, "words.txt");
-    }
-
-    [TearDown]
-    public void TearDown() => _directory.Delete(recursive: true);
 
     [TestCaseSource(nameof(ReadWordsCases))]
     public void Read_SplitsTextIntoExpectedWords(string input, string[] expected)
     {
-        File.WriteAllText(_path, input, Encoding.UTF8);
+        using var stream = new MemoryStream(Encoding.UTF8.GetBytes(input));
 
-        var result = new TxtWordReader().Read(_path);
+        var result = new TxtWordReader().Read(stream);
 
         result.Should().Equal(expected);
     }
