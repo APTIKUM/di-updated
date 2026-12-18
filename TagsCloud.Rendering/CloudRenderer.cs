@@ -20,10 +20,16 @@ public class CloudRenderer(
         var minX = tags.Min(r => r.Bounds.Left);
         var minY = tags.Min(r => r.Bounds.Top);
 
-        var width = tags.Max(r => r.Bounds.Right) - minX + imageSettings.Padding * 2;
-        var height = tags.Max(r => r.Bounds.Bottom) - minY + imageSettings.Padding * 2;
+        var cloudWidth = tags.Max(r => r.Bounds.Right) - minX;
+        var cloudHeight = tags.Max(r => r.Bounds.Bottom) - minY;
 
-        var image = new Image<Rgba32>(width, height, imageSettings.Background.ToPixel<Rgba32>());
+        var imageWidth = imageSettings.Size.Width;
+        var imageHeight = imageSettings.Size.Height;
+
+        var offsetX = (imageWidth - cloudWidth) / 2f;
+        var offsetY = (imageHeight - cloudHeight) / 2f;
+
+        var image = new Image<Rgba32>(imageWidth, imageHeight, imageSettings.Background.ToPixel<Rgba32>());
 
         image.Mutate(ctx => ctx.Paint(canvas =>
         {
@@ -33,8 +39,8 @@ public class CloudRenderer(
                 var options = new RichTextOptions(tagSettings.FontFamily.CreateFont(tag.FontSize))
                 {
                     Origin = new PointF(
-                        tag.Bounds.Left - minX + imageSettings.Padding - tag.GlyphOffset.X,
-                        tag.Bounds.Top - minY + imageSettings.Padding - tag.GlyphOffset.Y)
+                        tag.Bounds.Left - minX + offsetX - tag.GlyphOffset.X,
+                        tag.Bounds.Top - minY + offsetY - tag.GlyphOffset.Y)
                 };
 
                 var color = colorScheme.GetColor(tag, i);

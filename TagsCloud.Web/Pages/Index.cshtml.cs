@@ -60,8 +60,8 @@ public class IndexModel : PageModel
                 form.TagGap),
 
             new ImageSettings(
-                form.Padding,
-                backgroundColor),
+                backgroundColor,
+                new Size(form.ImageWidth, form.ImageHeight)),
 
             form.AllowedWordClasses.ToHashSet());
 

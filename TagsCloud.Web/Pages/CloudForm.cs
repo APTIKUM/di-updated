@@ -25,8 +25,11 @@ public class CloudForm
     [Range(1, 120)]
     public int MaxFontSize { get; set; } = 60;
 
-    [Range(0, 100)]
-    public int Padding { get; set; } = 10;
+    [Range(1, 2000)]
+    public int ImageWidth { get; set; } = 600;
+
+    [Range(1, 2000)]
+    public int ImageHeight { get; set; } = 600;
 
     [Range(0, 100)]
     public int TagGap { get; set; } = 10;

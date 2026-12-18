@@ -2,4 +2,4 @@
 
 namespace TagsCloud.Rendering;
 
-public record ImageSettings(int Padding, Color Background);
+public record ImageSettings(Color Background, Size Size);

@@ -21,7 +21,7 @@ public class TagCloudApplicationTests
         var settings = new AppSettings(false,
             CloudShape.Round,
             new TagSettings(SystemFonts.Get("Arial"), ColorScheme.Single, Color.Black, 20, 40, 0),
-            new ImageSettings(10, Color.White),
+            new ImageSettings( Color.White, new Size(600, 600)),
             new HashSet<PartOfSpeech> { PartOfSpeech.Noun });
 
         using var first = TagCloudApplication.Generate(stream1, ".txt", settings);

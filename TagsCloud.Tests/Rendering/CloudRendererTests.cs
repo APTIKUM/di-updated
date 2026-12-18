@@ -8,7 +8,6 @@ namespace TagsCloud.Tests.Rendering;
 
 public class CloudRendererTests
 {
-    private const int Padding = 10;
     private const int FontSize = 20;
     private static readonly TagSettings Settings = new(
         SystemFonts.Get("Arial"),
@@ -18,19 +17,23 @@ public class CloudRendererTests
         FontSize,
         0);
 
-    [Test]
-    public void Render_SizesImageToCloudBoundsPlusPadding()
+    [TestCase(600, 600)]
+    [TestCase(800, 600)]
+    [TestCase(600, 800)]
+    [TestCase(10, 10)]
+    public void Render_SizesImageEqualImageSettingsSize(int width, int height)
     {
         var first = new Tag("кот", new Rectangle(-80, -30, 70, 40), FontSize, Point.Empty);
         var second = new Tag("пёс", new Rectangle(20, 20, 70, 40), FontSize, Point.Empty);
 
-        using var image = CreateRenderer().Render([first, second]);
+        var imageSettings = new ImageSettings(Color.White, new Size(width, height));
 
-        var cloud = Rectangle.Union(first.Bounds, second.Bounds);
+        using var image = new CloudRenderer(
+                imageSettings,
+                Settings,
+                new SingleColorScheme(Color.Black))
+            .Render([first, second]);
 
-        image.Size.Should().Be(new Size(cloud.Width + 2 * Padding, cloud.Height + 2 * Padding));
+        image.Size.Should().Be(imageSettings.Size);
     }
-
-    private static CloudRenderer CreateRenderer() =>
-        new(new ImageSettings(Padding, Color.White), Settings, new SingleColorScheme(Color.Black));
 }

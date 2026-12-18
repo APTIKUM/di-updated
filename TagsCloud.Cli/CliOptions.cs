@@ -78,10 +78,15 @@ internal sealed class CliOptions
         "Максимальный размер шрифта.",
         64);
 
-    public Option<int> Padding { get; } = PositiveIntOption(
-        "--padding",
-        "Отступ от края изображения.",
-        16);
+    public Option<int> Height { get; } = PositiveIntOption(
+        "--height",
+        "Высота изображения.",
+        600);
+
+    public Option<int> Width { get; } = PositiveIntOption(
+        "--width",
+        "Ширина изображения.",
+        600);
 
     public Option<int> TagGap { get; } = PositiveIntOption(
         "--tag-gap",
