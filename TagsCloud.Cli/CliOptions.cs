@@ -37,17 +37,16 @@ internal sealed class CliOptions
         DefaultValueFactory = _ => false
     };
 
-    public Option<CloudShape> Shape { get; } = new("--shape")
-    {
-        Description = "Форма облака тегов.",
-        DefaultValueFactory = _ => CloudShape.Round
-    };
+    public Option<CloudShape> Shape { get; } = EnumOption(
+        "--shape",
+        "Форма облака тегов.",
+        CloudShape.Round
+    );
 
-    public Option<ColorScheme> Scheme { get; } = new("--scheme")
-    {
-        Description = "Цветовая схема.",
-        DefaultValueFactory = _ => ColorScheme.Single
-    };
+    public Option<ColorScheme> Scheme { get; } = EnumOption(
+        "--scheme",
+        "Цветовая схема.",
+        ColorScheme.Single);
 
     public Option<Color> Background { get; } = ColorOption(
         "--background",
@@ -59,18 +58,16 @@ internal sealed class CliOptions
         "Цвет текста в HEX для single и shade.",
         Color.Black);
 
-    public Option<PartOfSpeech[]> AllowedWordClasses { get; } = new("--allowed-word-classes")
-    {
-        Description = "Части речи через пробел, например Noun Adjective.",
-        Arity = ArgumentArity.OneOrMore,
-        AllowMultipleArgumentsPerToken = true,
-        DefaultValueFactory = _ => [
-            PartOfSpeech.Noun,
-            PartOfSpeech.Proper,
-            PartOfSpeech.Adjective,
-            PartOfSpeech.Verb,
-            PartOfSpeech.Adverb]
-    };
+    public Option<PartOfSpeech[]> AllowedWordClasses { get; } = EnumArrayOption(
+            "--allowed-word-classes",
+            "Части речи через пробел, например Noun Adjective.",
+            [
+                PartOfSpeech.Noun,
+                PartOfSpeech.Proper,
+                PartOfSpeech.Adjective,
+                PartOfSpeech.Verb,
+                PartOfSpeech.Adverb
+            ]);
 
     public Option<int> MinFontSize { get; } = PositiveIntOption(
         "--min-font-size",
@@ -107,6 +104,68 @@ internal sealed class CliOptions
                 }
             }
         };
+
+    private static Option<TEnum> EnumOption<TEnum>(string name, string description, TEnum defaultValue)
+        where TEnum : struct, Enum
+        => new(name)
+        {
+            Description = description,
+            DefaultValueFactory = _ => defaultValue,
+            CustomParser = result =>
+            {
+                if (result.Tokens.Count == 1
+                    && TryParseDefinedEnum<TEnum>(result.Tokens[0].Value, out var value))
+                    return value;
+
+                result.AddError($"Для {name} укажите одно из значений: {string.Join(", ", Enum.GetNames<TEnum>())}.");
+                return default;
+            }
+        };
+
+    private static Option<TEnum[]> EnumArrayOption<TEnum>(
+        string name,
+        string description,
+        TEnum[] defaultValue)
+        where TEnum : struct, Enum
+    {
+        return new Option<TEnum[]>(name)
+        {
+            Description = description,
+            Arity = ArgumentArity.OneOrMore,
+            AllowMultipleArgumentsPerToken = true,
+            DefaultValueFactory = _ => defaultValue,
+            CustomParser = result =>
+            {
+                var values = new List<TEnum>();
+
+                foreach (var token in result.Tokens)
+                {
+                    if (TryParseDefinedEnum<TEnum>(token.Value, out var value))
+                    {
+                        values.Add(value);
+                    }
+                    else
+                    {
+                        result.AddError(
+                            $"Недопустимое значение '{token.Value}'. " +
+                            $"Допустимые значения: " +
+                            string.Join(", ", Enum.GetNames<TEnum>()));
+                    }
+                }
+
+                return values.ToArray();
+            }
+        };
+    }
+
+    private static bool TryParseDefinedEnum<TEnum>(
+        string token,
+        out TEnum value)
+        where TEnum : struct, Enum
+    {
+        return Enum.TryParse(token, ignoreCase: true, out value)
+               && Enum.IsDefined(value);
+    }
 
     private static FontFamily ResolveFont(string name, ArgumentResult result)
     {
