@@ -23,8 +23,8 @@ public class CloudRenderer(
         var cloudWidth = tags.Max(r => r.Bounds.Right) - minX;
         var cloudHeight = tags.Max(r => r.Bounds.Bottom) - minY;
 
-        var imageWidth = imageSettings.Size.Width;
-        var imageHeight = imageSettings.Size.Height;
+        var imageWidth = imageSettings.AutoSize ? cloudWidth : imageSettings.Size.Width;
+        var imageHeight = imageSettings.AutoSize ? cloudHeight : imageSettings.Size.Height;
 
         var offsetX = (imageWidth - cloudWidth) / 2f;
         var offsetY = (imageHeight - cloudHeight) / 2f;

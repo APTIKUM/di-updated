@@ -16,6 +16,7 @@ public class CloudForm
     public string TagColor { get; set; } = "#000000";
     public string BackgroundColor { get; set; } = "#FFFFFF";
     public bool UseCompact { get; set; }
+    public bool ImageAutoSize { get; set; }
     public string FontFamily { get; set; } = "Arial";
     public PartOfSpeech[] AllowedWordClasses { get; set; } = [];
 

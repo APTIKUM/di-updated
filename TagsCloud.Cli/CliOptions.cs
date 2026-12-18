@@ -36,6 +36,12 @@ internal sealed class CliOptions
         DefaultValueFactory = _ => false
     };
 
+    public Option<bool> AutoSize { get; } = new("--auto-size")
+    {
+        Description = "Использовать автоматический размер изображения.",
+        DefaultValueFactory = _ => false
+    };
+
     public Option<CloudShape> Shape { get; } = EnumOption(
         "--shape",
         "Форма облака тегов.",

@@ -14,7 +14,7 @@ internal static class CliCommand
         {
             options.Input, options.Output, options.Font, options.Scheme, options.Background, options.TagColor,
             options.MinFontSize, options.MaxFontSize, options.Height, options.Width, options.AllowedWordClasses,
-            options.TagGap, options.Shape, options.Compact
+            options.AutoSize, options.TagGap, options.Shape, options.Compact
         };
 
         command.SetAction(result => Execute(result, options, run));
@@ -44,7 +44,8 @@ internal static class CliCommand
                     result.GetValue(options.TagGap)!),
 
                 new ImageSettings(result.GetValue(options.Background),
-                    new Size(result.GetValue(options.Width)!, result.GetValue(options.Height)!)),
+                    new Size(result.GetValue(options.Width)!, result.GetValue(options.Height)!),
+                    result.GetValue(options.AutoSize)!),
 
                 result.GetValue(options.AllowedWordClasses)!.ToHashSet());
 

@@ -61,7 +61,8 @@ public class IndexModel : PageModel
 
             new ImageSettings(
                 backgroundColor,
-                new Size(form.ImageWidth, form.ImageHeight)),
+                new Size(form.ImageWidth, form.ImageHeight),
+                form.ImageAutoSize),
 
             form.AllowedWordClasses.ToHashSet());
 
