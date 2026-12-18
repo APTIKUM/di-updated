@@ -4,7 +4,7 @@ using TagsCloud.Core.PlacementPointSource;
 
 namespace TagsCloud.Core.Layout;
 
-public class CloudLayouter(Point center, IPlacementPointSource placementPointSource, IRectangleCompactor compactor)
+public class CloudLayouter(Point center, IPlacementPointSource placementPointSource, IRectangleCompactor compactor) : ICloudLayouter
 {
     private readonly List<Rectangle> _rectangles = [];
 

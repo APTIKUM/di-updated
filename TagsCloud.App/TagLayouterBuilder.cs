@@ -5,7 +5,7 @@ using TagsCloud.Text.WordProcessing;
 namespace TagsCloud.App;
 
 public class TagLayouterBuilder(
-    CloudLayouter layouter,
+    ICloudLayouter layouter,
     FontSizeCalculator fontSizeCalculator,
     TagSizeMeasurer tagSizeMeasurer)
 {

@@ -30,6 +30,6 @@ public class CoreModule(CloudShape cloudShape, bool compact) : Module
 
         builder.Register(c => c.ResolveKeyed<IRectangleCompactor>(compact));
 
-        builder.RegisterType<CloudLayouter>();
+        builder.RegisterType<CloudLayouter>().As<ICloudLayouter>();
     }
 }
