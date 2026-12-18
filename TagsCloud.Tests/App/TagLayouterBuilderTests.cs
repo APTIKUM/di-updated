@@ -15,7 +15,7 @@ public class TagLayouterBuilderTests
     [Test]
     public void Build_AssignsEachWordItsFrequencyBasedSize()
     {
-        var settings = new TagSettings(SystemFonts.Get("Arial"), ColorScheme.Single, Color.Black, 20, 60, 0);
+        var settings = new TagSettings(SystemFonts.Get("Arial"), "single", Color.Black, 20, 60, 0);
         var layouter = new CloudLayouter(Point.Empty, new RoundSpiral(Point.Empty), new NoRectangleCompactor());
         var builder = new TagLayouterBuilder(layouter, new FontSizeCalculator(settings), new TagSizeMeasurer(settings));
 

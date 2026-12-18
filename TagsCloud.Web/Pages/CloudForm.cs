@@ -1,7 +1,5 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
-using TagsCloud.Core.PlacementPointSource;
-using TagsCloud.Rendering.Coloring;
 using TagsCloud.Text.MorphAnalysis;
 
 namespace TagsCloud.Web.Pages;
@@ -11,8 +9,8 @@ public class CloudForm
     [FromForm(Name = "text_file")]
     public IFormFile? File { get; set; }
 
-    public CloudShape Shape { get; set; } = CloudShape.Round;
-    public ColorScheme ColorScheme { get; set; } = ColorScheme.Single;
+    public string Shape { get; set; } = "round";
+    public string ColorScheme { get; set; } = "single";
     public string TagColor { get; set; } = "#000000";
     public string BackgroundColor { get; set; } = "#FFFFFF";
     public bool UseCompact { get; set; }

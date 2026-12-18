@@ -3,27 +3,18 @@ using Autofac;
 using TagsCloud.Core.Compact;
 using TagsCloud.Core.Layout;
 using TagsCloud.Core.PlacementPointSource;
+using TagsCloud.Options;
 
 namespace TagsCloud.Core;
 
-public class CoreModule(CloudShape cloudShape, bool compact) : Module
+public class CoreModule(string cloudShape, bool compact) : Module
 {
-    private static readonly Dictionary<CloudShape, Type> Shapes = new()
-    {
-        [CloudShape.Round] = typeof(RoundSpiral),
-        [CloudShape.Rectangular] = typeof(RectangularSpiral),
-        [CloudShape.Heart] = typeof(HeartSpiral),
-        [CloudShape.Galaxy] = typeof(GalaxySpiral),
-    };
-
     protected override void Load(ContainerBuilder builder)
     {
         builder.Register(_ => Point.Empty);
 
-        foreach (var (name, type) in Shapes)
-            builder.RegisterType(type).Keyed<IPlacementPointSource>(name);
-
-        builder.Register(c => c.ResolveKeyed<IPlacementPointSource>(cloudShape));
+        builder.RegisterType(OptionCatalog<IPlacementPointSource>.GetImplementation(cloudShape))
+            .As<IPlacementPointSource>();
 
         builder.RegisterType<NoRectangleCompactor>().Keyed<IRectangleCompactor>(false);
         builder.RegisterType<RectangleCompactor>().Keyed<IRectangleCompactor>(true);

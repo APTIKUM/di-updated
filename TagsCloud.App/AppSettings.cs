@@ -6,7 +6,7 @@ namespace TagsCloud.App;
 
 public record AppSettings(
     bool Compact,
-    CloudShape CloudShape,
+    string CloudShape,
     TagSettings Tag,
     ImageSettings Image,
     IReadOnlySet<PartOfSpeech> AllowedWordClasses);

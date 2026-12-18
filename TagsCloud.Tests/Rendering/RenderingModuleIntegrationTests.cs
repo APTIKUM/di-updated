@@ -13,7 +13,7 @@ public class RenderingModuleIntegrationTests
 {
     private static readonly TagSettings DefaultTagSettings = new(
         SystemFonts.Get("Arial"),
-        ColorScheme.Single,
+        "single",
         Color.Black,
         20,
         40,

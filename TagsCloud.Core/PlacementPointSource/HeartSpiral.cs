@@ -1,7 +1,9 @@
 ﻿using SixLabors.ImageSharp;
+using TagsCloud.Options;
 
 namespace TagsCloud.Core.PlacementPointSource;
 
+[OptionKey("heart", "Сердце")]
 public class HeartSpiral(Point center, double spiralStep = 5, double pointSpacing = 2)
     : Spiral(center, spiralStep, pointSpacing)
 {

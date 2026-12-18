@@ -3,6 +3,7 @@ using System.CommandLine.Parsing;
 using SixLabors.Fonts;
 using SixLabors.ImageSharp;
 using TagsCloud.Core.PlacementPointSource;
+using TagsCloud.Options;
 using TagsCloud.Rendering.Coloring;
 using TagsCloud.Text.MorphAnalysis;
 
@@ -42,16 +43,16 @@ internal sealed class CliOptions
         DefaultValueFactory = _ => false
     };
 
-    public Option<CloudShape> Shape { get; } = EnumOption(
+    public Option<string> Shape { get; } = KeyOption<IPlacementPointSource>(
         "--shape",
         "Форма облака тегов.",
-        CloudShape.Round
+        "round"
     );
 
-    public Option<ColorScheme> Scheme { get; } = EnumOption(
+    public Option<string> Scheme { get; } = KeyOption<IColorScheme>(
         "--scheme",
         "Цветовая схема.",
-        ColorScheme.Single);
+        "single");
 
     public Option<Color> Background { get; } = ColorOption(
         "--background",
@@ -115,22 +116,21 @@ internal sealed class CliOptions
             }
         };
 
-    private static Option<TEnum> EnumOption<TEnum>(string name, string description, TEnum defaultValue)
-        where TEnum : struct, Enum
-        => new(name)
-        {
-            Description = description,
-            DefaultValueFactory = _ => defaultValue,
-            CustomParser = result =>
-            {
-                if (result.Tokens.Count == 1
-                    && TryParseDefinedEnum<TEnum>(result.Tokens[0].Value, out var value))
-                    return value;
+    private static Option<string> KeyOption<TService>(
+        string name, string description, string defaultKey)
+    {
+        var keys = OptionCatalog<TService>.All.Select(o => o.Key).ToArray();
+        var variants = string.Join(", ", OptionCatalog<TService>.All.Select(o => $"{o.Key} ({o.Description})"));
 
-                result.AddError($"Для {name} укажите одно из значений: {string.Join(", ", Enum.GetNames<TEnum>())}.");
-                return default;
-            }
+        var option = new Option<string>(name)
+        {
+            Description = $"{description} Варианты: {variants}.",
+            DefaultValueFactory = _ => defaultKey,
         };
+        option.AcceptOnlyFromAmong(keys);
+
+        return option;
+    }
 
     private static Option<TEnum[]> EnumArrayOption<TEnum>(
         string name,

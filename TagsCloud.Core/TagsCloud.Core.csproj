@@ -17,4 +17,8 @@
       <None Remove="ImageExamples\EqualSquares1.png" />
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\TagsCloud.Options\TagsCloud.Options.csproj" />
+    </ItemGroup>
+
 </Project>

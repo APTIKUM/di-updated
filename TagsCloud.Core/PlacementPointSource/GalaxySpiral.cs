@@ -1,7 +1,9 @@
 ﻿using SixLabors.ImageSharp;
+using TagsCloud.Options;
 
 namespace TagsCloud.Core.PlacementPointSource;
 
+[OptionKey("galaxy", "Галактика")]
 public class GalaxySpiral : Spiral
 {
     private readonly int _arms;

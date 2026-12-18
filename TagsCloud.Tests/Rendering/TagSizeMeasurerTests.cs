@@ -16,7 +16,7 @@ public class TagSizeMeasurerTests
     public void Measure_ExpandsEachEdgeByHalfTheGapRoundedUp(int gap, int inset)
     {
         var settings = new TagSettings(
-            SystemFonts.Get("Arial"), ColorScheme.Single, Color.White,
+            SystemFonts.Get("Arial"), "single", Color.White,
             20, 20, 0);
 
         var baseline = new TagSizeMeasurer(settings)

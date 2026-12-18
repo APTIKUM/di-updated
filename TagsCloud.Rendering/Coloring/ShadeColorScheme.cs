@@ -1,8 +1,10 @@
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
+using TagsCloud.Options;
 
 namespace TagsCloud.Rendering.Coloring;
 
+[OptionKey("shade", "оттенки")]
 public class ShadeColorScheme(Color baseColor) : IColorScheme
 {
     private static readonly float[] Shades = [0f, 0.2f, -0.2f, 0.35f, -0.35f];

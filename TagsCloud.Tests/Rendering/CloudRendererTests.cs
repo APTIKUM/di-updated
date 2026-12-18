@@ -11,7 +11,7 @@ public class CloudRendererTests
     private const int FontSize = 20;
     private static readonly TagSettings Settings = new(
         SystemFonts.Get("Arial"),
-        ColorScheme.Single,
+        "single",
         Color.White,
         FontSize,
         FontSize,

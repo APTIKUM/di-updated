@@ -19,8 +19,8 @@ public class TagCloudApplicationTests
         using var stream2 = new MemoryStream("дом"u8.ToArray());
 
         var settings = new AppSettings(false,
-            CloudShape.Round,
-            new TagSettings(SystemFonts.Get("Arial"), ColorScheme.Single, Color.Black, 20, 40, 0),
+            "round",
+            new TagSettings(SystemFonts.Get("Arial"), "single", Color.Black, 20, 40, 0),
             new ImageSettings( Color.White, new Size(600, 600)),
             new HashSet<PartOfSpeech> { PartOfSpeech.Noun });
 

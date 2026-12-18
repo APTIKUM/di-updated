@@ -1,8 +1,10 @@
 ﻿using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
+using TagsCloud.Options;
 
 namespace TagsCloud.Rendering.Coloring;
 
+[OptionKey("random", "случайный")]
 public class RandomColorScheme(Random random) : IColorScheme
 {
     public Color GetColor(Tag tag, int index)

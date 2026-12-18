@@ -1,7 +1,9 @@
 ﻿using SixLabors.ImageSharp;
+using TagsCloud.Options;
 
 namespace TagsCloud.Core.PlacementPointSource;
 
+[OptionKey("rectangular", "Прямоугольник")]
 public class RectangularSpiral : Spiral
 {
     private readonly double _scaleX;

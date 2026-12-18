@@ -15,7 +15,7 @@ public class FontSizeCalculatorTests
     public void Calculate_ScalesFrequencyIntoFontSizeRange(int count, int min, int max, int expected)
     {
         var calculator = new FontSizeCalculator(new TagSettings(
-            SystemFonts.Get("Arial"), ColorScheme.Single, Color.White,
+            SystemFonts.Get("Arial"), "single", Color.White,
                 20,60, 0));
 
         calculator.Calculate(count, min, max).Should().Be(expected);

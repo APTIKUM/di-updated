@@ -6,7 +6,7 @@ namespace TagsCloud.Rendering;
 
 public record TagSettings(
     FontFamily FontFamily,
-    ColorScheme ColorScheme,
+    string ColorScheme,
     Color Color,
     int RareWordFontSize,
     int FrequentWordFontSize,
