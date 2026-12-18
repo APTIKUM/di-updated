@@ -20,8 +20,7 @@ internal sealed class CliOptions
     {
         Description = "Путь к изображению.",
         DefaultValueFactory = _ => new FileInfo(Path.GetFullPath(
-            Path.Combine(AppContext.BaseDirectory,
-                "..", "..", "..", "..", "CloudExamples", $"{Guid.NewGuid()}.png")))
+            Path.Combine(AppContext.BaseDirectory, "CloudExamples", $"{Guid.NewGuid()}.png")))
     };
 
     public Option<FontFamily> Font { get; } = new("--font")
