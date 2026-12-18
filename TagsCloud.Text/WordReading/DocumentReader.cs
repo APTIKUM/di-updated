@@ -11,9 +11,7 @@ public class DocumentReader(IIndex<string, IWordReader> readers) : IDocumentRead
 {
     public IEnumerable<string> Read(Stream stream, string extension)
     {
-        var key = extension.ToLowerInvariant();
-
-        return readers.TryGetValue(key, out var reader)
+        return readers.TryGetValue(extension.ToLowerInvariant(), out var reader)
             ? reader.Read(stream)
             : throw new NotSupportedException($"File extension {extension} is not supported");
     }
