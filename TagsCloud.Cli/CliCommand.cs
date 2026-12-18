@@ -13,7 +13,7 @@ internal static class CliCommand
         var command = new RootCommand("Генератор облака слов")
         {
             options.Input, options.Output, options.Font, options.Scheme, options.Background, options.TagColor,
-            options.MinFontSize, options.MaxFontSize, options.Height, options.Width, options.AllowedWordClasses,
+            options.RareWordFontSize, options.FrequentWordFontSize, options.Height, options.Width, options.AllowedWordClasses,
             options.AutoSize, options.TagGap, options.Shape, options.Compact
         };
 
@@ -39,8 +39,8 @@ internal static class CliCommand
                     result.GetValue(options.Font),
                     result.GetValue(options.Scheme)!,
                     result.GetValue(options.TagColor),
-                    result.GetValue(options.MinFontSize)!,
-                    result.GetValue(options.MaxFontSize)!,
+                    result.GetValue(options.RareWordFontSize)!,
+                    result.GetValue(options.FrequentWordFontSize)!,
                     result.GetValue(options.TagGap)!),
 
                 new ImageSettings(result.GetValue(options.Background),

@@ -33,7 +33,7 @@ public class CliTests
     {
         var output = Path.Combine(_directory.FullName, "cloud.png");
         var (exitCode, error) = RunCli(["кот", "собака", "лиса"], output, "--scheme", "shade",
-            "--background", "0000FF", "--color", "FF0000", "--min-font-size", "48");
+            "--background", "0000FF", "--color", "FF0000", "--rare-word-font-size", "48");
 
         exitCode.Should().Be(0, because: error);
         using var image = Image.Load<Rgba32>(output);

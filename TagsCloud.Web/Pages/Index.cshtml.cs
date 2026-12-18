@@ -55,8 +55,8 @@ public class IndexModel : PageModel
                 font,
                 form.ColorScheme,
                 tagColor,
-                form.MinFontSize,
-                form.MaxFontSize,
+                form.RareWordFontSize,
+                form.FrequentWordFontSize,
                 form.TagGap),
 
             new ImageSettings(

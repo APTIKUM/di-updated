@@ -74,14 +74,14 @@ internal sealed class CliOptions
                 PartOfSpeech.Adverb
             ]);
 
-    public Option<int> MinFontSize { get; } = PositiveIntOption(
-        "--min-font-size",
-        "Минимальный размер шрифта.",
+    public Option<int> RareWordFontSize { get; } = PositiveIntOption(
+        "--rare-word-font-size",
+        "Размер шрифта для самых редких слов.",
         16);
 
-    public Option<int> MaxFontSize { get; } = PositiveIntOption(
-        "--max-font-size",
-        "Максимальный размер шрифта.",
+    public Option<int> FrequentWordFontSize { get; } = PositiveIntOption(
+        "--frequent-word-font-size",
+        "Размер шрифта для самых частых слов.",
         64);
 
     public Option<int> Height { get; } = PositiveIntOption(

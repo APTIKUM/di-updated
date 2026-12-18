@@ -8,6 +8,6 @@ public record TagSettings(
     FontFamily FontFamily,
     ColorScheme ColorScheme,
     Color Color,
-    int MinSize,
-    int MaxSize,
+    int RareWordFontSize,
+    int FrequentWordFontSize,
     int TagGap);

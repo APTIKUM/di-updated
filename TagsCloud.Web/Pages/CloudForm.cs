@@ -21,10 +21,10 @@ public class CloudForm
     public PartOfSpeech[] AllowedWordClasses { get; set; } = [];
 
     [Range(1, 120)]
-    public int MinFontSize { get; set; } = 12;
+    public int RareWordFontSize { get; set; } = 12;
 
     [Range(1, 120)]
-    public int MaxFontSize { get; set; } = 60;
+    public int FrequentWordFontSize { get; set; } = 60;
 
     [Range(1, 2000)]
     public int ImageWidth { get; set; } = 600;

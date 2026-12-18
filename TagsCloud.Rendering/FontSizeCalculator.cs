@@ -7,6 +7,6 @@ public class FontSizeCalculator(TagSettings tag)
         var range = Math.Max(1, maxCount - minCount);
         var ratio = (double)(count - minCount) / range;
 
-        return tag.MinSize + (int)Math.Round((tag.MaxSize - tag.MinSize) * ratio);
+        return tag.RareWordFontSize + (int)Math.Round((tag.FrequentWordFontSize - tag.RareWordFontSize) * ratio);
     }
 }
